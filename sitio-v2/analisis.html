@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis · Rendicta</title>
+<meta name="description" content="Notas técnicas de Rendicta sobre fiscalización, CFDI y compra-venta de empresas en México. Sin coyuntura: lo que el motor y los expedientes nos enseñan.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/rendicta.css">
+</head>
+<body>
+
+<!-- ============================================================
+     SHELL (topbar + nav + mobile-nav). Idéntico en todas las páginas.
+     ============================================================ -->
+<div class="topbar"><div class="wrap in">
+  <span>Inteligencia fiscal forense</span>
+  <span class="lang">CDMX · MMXXVI ·&nbsp; <a href="index.html" data-lang="es" aria-current="true">ES</a><span class="sep">/</span><a href="en/index.html" data-lang="en">EN</a></span>
+</div></div>
+
+<div class="wrap">
+  <nav class="top">
+    <a class="logo" href="index.html" aria-label="Rendicta · inicio"><span class="sello">R</span><span class="word">Rendi<span class="b">cta</span></span></a>
+    <div class="links">
+      <a href="servicios.html">Servicios</a>
+      <a href="para-cfos.html">Quién nos contrata</a>
+      <a href="metodologia.html">Metodología</a>
+      <a href="analisis.html" aria-current="page">Análisis</a>
+      <a href="precios.html">Precios</a>
+    </div>
+    <a class="btn btn-p" href="contacto.html">Agendar 30 min</a>
+    <button class="nav-toggle" aria-label="Abrir menú">Menú</button>
+  </nav>
+</div>
+
+<div class="mobile-nav" aria-hidden="true">
+  <div class="mn-top">
+    <a class="logo" href="index.html"><span class="sello">R</span><span class="word" style="color:#EDEDEA">Rendi<span class="b">cta</span></span></a>
+    <button class="mn-close nav-toggle" aria-label="Cerrar menú">Cerrar</button>
+  </div>
+  <div class="mn-links">
+    <a href="servicios.html">Servicios</a>
+    <a href="para-cfos.html">Para CFOs</a>
+    <a href="para-compradores.html">Para compradores</a>
+    <a href="metodologia.html">Metodología</a>
+    <a href="analisis.html">Análisis</a>
+    <a href="precios.html">Precios</a>
+    <a href="contacto.html">Agendar 30 min</a>
+  </div>
+  <div class="mn-foot"><span>Rendicta</span><span>ES / EN</span></div>
+</div>
+
+<main>
+
+<!-- CONDICIONAL (§8.2): esta página solo se publica con 3+ artículos reales
+     terminados; hasta entonces sale del nav y estas filas son wireframe.
+     No publicar con títulos ficticios. -->
+
+<!-- ============ HERO ============ -->
+<section class="page-hero">
+  <div class="wrap reveal">
+    <span class="eyebrow">Análisis</span>
+    <h1>Lo que estamos viendo en los datos</h1>
+    <p class="lead" style="margin-top:18px">Notas técnicas sobre fiscalización, CFDI y compra-venta de empresas en México. Sin opiniones de coyuntura: lo que el motor y los expedientes nos enseñan.</p>
+  </div>
+</section>
+
+<!-- ============ JOURNAL ============ -->
+<section class="wrap" style="padding-top:0">
+  <div class="arts reveal">
+    <a class="art" href="#"><span class="d num">JUN 2026</span><h3>Lo que el algoritmo del SAT ve en su nómina antes que su contador</h3><span class="cat">Nómina · IMSS</span></a>
+    <a class="art" href="#"><span class="d num">JUN 2026</span><h3>Anatomía de una lista que puede congelar su facturación en 30 días</h3><span class="cat">Art. 69-B</span></a>
+    <a class="art" href="#"><span class="d num">MAY 2026</span><h3>El piso de ingresos: la única cifra que un vendedor no puede inflar</h3><span class="cat">M&amp;A</span></a>
+    <a class="art" href="#"><span class="d num">MAY 2026</span><h3>Carta invitación: qué es, qué no es y qué responder primero</h3><span class="cat">Fiscalización</span></a>
+    <a class="art" href="#"><span class="d num">ABR 2026</span><h3>Doce criterios: cómo selecciona el Plan Maestro a quién revisar</h3><span class="cat">Plan Maestro</span></a>
+    <a class="art" href="#"><span class="d num">ABR 2026</span><h3>Comprar una empresa con RESICO: tres trampas de transición</h3><span class="cat">M&amp;A</span></a>
+  </div>
+</section>
+
+<!-- ============ SUSCRIPCIÓN ============ -->
+<section class="wrap" style="padding-top:0">
+  <div class="sec-head reveal"><div><span class="eyebrow">Suscríbase</span></div></div>
+  <p class="reveal" style="margin-bottom:24px">Un correo al mes con lo que cambió en fiscalización y qué hacer al respecto. Sin spam, sin venta.</p>
+  <form class="form reveal">
+    <label>Correo de trabajo
+      <input type="email" name="correo" autocomplete="email">
+    </label>
+    <button class="btn btn-p" type="submit">Suscribirme</button>
+  </form>
+</section>
+
+</main>
+
+<!-- ============ CTA FINAL (carbón) ============ -->
+<section class="cta-final dark">
+  <svg class="guill-d" style="left:-160px;bottom:-200px;width:560px;opacity:.4" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#EDEDEA" stroke-opacity=".05"><circle cx="250" cy="250" r="60"/><circle cx="250" cy="250" r="95"/><circle cx="250" cy="250" r="130"/><circle cx="250" cy="250" r="165"/><circle cx="250" cy="250" r="200"/><circle cx="250" cy="250" r="235"/></g></svg>
+  <div class="wrap reveal">
+    <span class="eyebrow">Reporte de muestra</span>
+    <h2>Vea lo que compra <em>antes de pagar.</em></h2>
+    <p>Solicite un Diagnóstico Radar completo con datos ficticios, tal como lo recibiría: hallazgos, montos, artículos y plan de corrección.</p>
+    <div class="cta-row"><a class="btn btn-p" href="por-que-rendicta.html#muestra">Solicitar reporte de muestra</a><a class="btn btn-s" href="contacto.html">Agendar 30 minutos</a></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="foot-word" aria-hidden="true">Rendicta</p>
+    <div class="cols">
+      <a class="logo" href="index.html"><span class="sello">R</span><span class="word" style="color:#F7F7F5">Rendi<span class="b">cta</span></span></a>
+      <div class="links"><a href="servicios.html">Servicios</a><a href="metodologia.html">Metodología</a><a href="seguridad.html">Seguridad</a><a href="por-que-rendicta.html">Por qué Rendicta</a><a href="analisis.html">Análisis</a><a href="precios.html">Precios</a><a href="contacto.html">Contacto</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Rendicta. Ciudad de México.</span><span><a href="aviso-de-privacidad.html" style="text-decoration:none">Aviso de privacidad</a> · <a href="terminos.html" style="text-decoration:none">Términos</a></span></div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

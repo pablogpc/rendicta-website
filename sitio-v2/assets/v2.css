@@ -1,0 +1,117 @@
+/* ============================================================
+   Rendicta · V2 (rediseño Motionsites mix, 2026-07-09)
+   Capas sobre rendicta.css. Solo la home lo carga mientras se valida.
+   F1 nav cápsula + motion · F2 hero radar · F3 stats · F4 servicios A/B
+   Referencias: website/website-ideas/mix-diseno-rendicta.md
+   ============================================================ */
+
+/* ---------- F1 · header fijo con nav cápsula (launchex) ---------- */
+.v2-top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;padding:0 clamp(16px,2.6vw,30px);pointer-events:none}
+.v2-top>*{pointer-events:auto}
+.v2-top .hchip{background:rgba(252,252,251,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 34px -22px rgba(17,19,24,.28)}
+.v2-top .logo.hchip{margin-top:14px;padding:7px 18px 7px 9px}
+.v2-right{display:flex;gap:10px;align-items:center;margin-top:14px}
+.v2-top .lang.hchip{padding:10px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;gap:7px;color:var(--ter-text)}
+.v2-top .lang.hchip a{text-decoration:none}
+.v2-top .btn{border-radius:999px;padding:12px 24px;font-size:13.5px;box-shadow:0 14px 34px -22px rgba(17,19,24,.4)}
+.v2-top .nav-toggle.hchip{padding:11px 18px}
+
+.pillnav{position:absolute;left:50%;transform:translateX(-50%);top:0;display:flex;gap:clamp(18px,2.2vw,30px);background:rgba(252,252,251,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:17px 32px 18px;box-shadow:0 18px 44px -26px rgba(17,19,24,.3)}
+.pillnav a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:2px;border-bottom:1px solid transparent;white-space:nowrap;transition:opacity .15s ease}
+.pillnav a:hover{opacity:1;border-bottom-color:var(--ink)}
+/* alitas: esquinas invertidas que funden la cápsula con el borde superior */
+.pillnav::before,.pillnav::after{content:"";position:absolute;top:0;width:18px;height:18px}
+.pillnav::before{left:-18px;background:radial-gradient(circle 18px at 0 100%,transparent 17.5px,rgba(252,252,251,.92) 18px)}
+.pillnav::after{right:-18px;background:radial-gradient(circle 18px at 100% 100%,transparent 17.5px,rgba(252,252,251,.92) 18px)}
+
+@media (max-width:1120px){.pillnav{gap:16px;padding:15px 22px 16px}.pillnav a{letter-spacing:.1em}}
+@media (max-width:960px){.pillnav{display:none}}
+@media (max-width:560px){.v2-top .lang.hchip{display:none}.v2-top .btn{display:none}}
+
+/* ---------- F1 · motion base ---------- */
+@keyframes fade-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:fade-rise .8s cubic-bezier(.2,.7,.3,1) both}
+.rise.r1{animation-delay:.05s}
+.rise.r2{animation-delay:.16s}
+.rise.r3{animation-delay:.3s}
+.rise.r4{animation-delay:.42s}
+.rise.r5{animation-delay:.52s}
+.reveal{transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+
+/* ---------- F2 · hero: escala tipográfica + énfasis por color ---------- */
+.hero{padding-top:clamp(110px,13vw,168px)}
+.hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+.hero h1 em{color:#6A6F79}
+
+/* ---------- F2 · radar monocromo con hallazgos ámbar ---------- */
+.radar{position:absolute;width:580px;aspect-ratio:1/1;right:-110px;top:-80px;z-index:0;pointer-events:none}
+.radar-rings{position:absolute;inset:0;width:100%;height:100%}
+.radar-sweep{position:absolute;inset:3%;border-radius:50%;background:conic-gradient(from 0deg,rgba(22,24,29,.085),rgba(22,24,29,.03) 52deg,transparent 68deg);animation:sweep 14s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;left:var(--bx);top:var(--by)}
+.blip i{display:block;width:7px;height:7px;border-radius:50%;background:var(--amber);opacity:0;animation:blip 14s linear infinite;animation-delay:var(--bd)}
+@keyframes blip{
+  0%,3%{opacity:0;transform:scale(.5);box-shadow:0 0 0 0 rgba(180,83,31,.35)}
+  6%{opacity:1;transform:scale(1)}
+  12%{box-shadow:0 0 0 16px rgba(180,83,31,0)}
+  20%{opacity:.8}
+  32%,100%{opacity:0;box-shadow:0 0 0 16px rgba(180,83,31,0)}
+}
+.blip .bl{position:absolute;left:14px;top:-5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--amber);white-space:nowrap;opacity:0;animation:bliplbl 14s linear infinite;animation-delay:var(--bd)}
+@keyframes bliplbl{0%,5%{opacity:0}9%{opacity:.9}24%{opacity:.55}30%,100%{opacity:0}}
+
+/* ---------- F2 · doc: sombra de producto + hover (Nexora) ---------- */
+.doc{box-shadow:0 25px 80px -22px rgba(17,19,24,.28),0 0 0 1px rgba(17,19,24,.03);transition:transform .35s ease,box-shadow .35s ease}
+.doc:hover{transform:translateY(-5px);box-shadow:0 34px 90px -22px rgba(17,19,24,.34),0 0 0 1px rgba(17,19,24,.03)}
+
+/* ---------- F3 · stats band estilo RIVR ---------- */
+.stat .val{font-size:clamp(42px,4.4vw,64px);font-weight:400;letter-spacing:-.015em;margin-bottom:14px}
+.stat .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ter-text);line-height:1.7;max-width:30ch}
+
+/* ---------- F4 · switch de variantes (solo evaluación) ---------- */
+[data-svc-view][hidden]{display:none !important}
+.svc-switch{display:flex;border:1px solid var(--ink)}
+.svc-switch button{background:transparent;border:0;padding:10px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--sec)}
+.svc-switch button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+
+/* ---------- F4A · servicios acordeón horizontal (Yacht Club) ---------- */
+.svc-acc{display:flex;gap:1px;border:1px solid var(--line);background:var(--line);min-height:440px}
+.accp{position:relative;flex:1;min-width:0;background:var(--paper);padding:30px 28px;display:flex;flex-direction:column;text-decoration:none;color:inherit;overflow:hidden;transition:flex .55s cubic-bezier(.2,.7,.3,1),background .3s ease}
+.accp .ix{font-family:var(--mono);font-size:11px;color:var(--ter);letter-spacing:.16em}
+.accp h3{font-size:21px;margin-top:14px;min-height:2.6em}
+.accp::after{content:"+";position:absolute;left:28px;bottom:22px;font-family:var(--mono);font-size:18px;color:var(--ter);transition:opacity .25s ease}
+.accp:hover::after,.accp.open::after,.accp:focus-visible::after{opacity:0}
+.acc-full{opacity:0;transform:translateY(14px);transition:opacity .35s ease .12s,transform .35s ease .12s;margin-top:10px;display:flex;flex-direction:column;flex:1;width:340px;max-width:100%}
+.accp:hover,.accp.open,.accp:focus-visible{flex:2.6;background:#fff}
+.accp:hover .acc-full,.accp.open .acc-full,.accp:focus-visible .acc-full{opacity:1;transform:none}
+.accp .d{font-size:14.5px;color:var(--sec);margin:0 0 20px}
+.spec{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding:12px 0;font-size:13.5px}
+.spec .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ter)}
+.accp .go{margin-top:auto;padding-top:20px;font-size:13.5px;font-weight:500;align-self:flex-start}
+.accp .go{border-bottom:1px solid var(--ink);padding-bottom:2px}
+@media (max-width:880px){
+  .svc-acc{flex-direction:column;min-height:0}
+  .accp{flex:none}
+  .accp h3{min-height:auto}
+  .accp::after{display:none}
+  .acc-full{opacity:1;transform:none;width:100%}
+}
+
+/* ---------- F4B · servicios bento asimétrico (RIVR) ---------- */
+.svc-bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
+.svc-b{min-height:0}
+.b1{grid-row:1/3}
+.b1 h3{font-size:clamp(26px,2.4vw,34px)}
+.b2{grid-column:2/4}
+@media (max-width:880px){.svc-bento{grid-template-columns:1fr}.b1{grid-row:auto}.b2{grid-column:auto}}
+
+/* ---------- accesibilidad: reduced motion apaga todo ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rise{animation:none}
+  .radar-sweep{animation:none;opacity:.5}
+  .blip i{animation:none;opacity:.55;box-shadow:none}
+  .blip .bl{animation:none;opacity:.6}
+  .accp{transition:none}
+  .acc-full{transition:none}
+  .doc{transition:none}
+}
