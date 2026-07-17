@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rendicta · Inteligencia fiscal forense</title>
+<meta name="description" content="Diagnósticos de exposición ante el SAT, red-flag scans pre-adquisición y calidad de ingresos, sobre la única fuente que no se puede maquillar: sus CFDI.">
+<!-- ============================================================
+     Rendicta · HOME en un solo archivo, para editar en Claude Design.
+     Generado desde sitio-v2/ (2026-07-17). Contiene, en orden:
+       1. Fuentes: Google Fonts (sustituye assets/fonts.css, que son
+          ~560 KB de base64). Si el entorno bloquea red, caen los
+          fallbacks: Georgia / system-ui / monospace.
+       2. <style> = assets/rendicta.css + assets/v2.css, íntegros.
+       3. <body>  = index.html (home, 7 secciones).
+       4. <script> = assets/app.js + assets/v2.js, íntegros.
+     Para portar cambios de vuelta al repo: lo editado dentro del
+     bloque "rendicta.css" o "v2.css" va a su archivo homónimo en
+     sitio-v2/assets/; lo editado en el body va a sitio-v2/index.html.
+     Los enlaces a otras páginas (servicios.html, etc.) se dejaron
+     tal cual; aquí no navegan porque es un archivo suelto.
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">
+<style>
+/* ========== assets/rendicta.css (íntegro) ========== */
+/* ============================================================
+   Rendicta · sistema de diseño (monocromo forense v3.1)
+   Fuente de verdad visual: mockup v3.1 validado por Pablo.
+   Reglas: sitio-web-especificaciones.md §1 (tokens), §7 (producción).
+   LO QUE NO SE TOCA sin decisión de Pablo: paleta, tipografías,
+   la tesis del ámbar. Lo iterable vive en cada página. Ver CONSTRUIR.md.
+   ============================================================ */
+
+/* ---------- tokens (§1.1 color, §1.2 tipografía) ---------- */
+:root{
+  --serif:'Source Serif 4',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --bg:#F7F7F5;        /* fondo base */
+  --paper:#FCFCFB;     /* tarjetas y documentos */
+  --surface:#EFEFEC;   /* fondo alterno / chips neutros */
+  --ink:#16181D;       /* texto principal / botón primario */
+  --carbon:#111318;    /* secciones oscuras */
+  --sec:#4A4E57;       /* texto secundario */
+  --ter:#8A8F99;       /* metadatos decorativos GRANDES (>14px) y wordmark */
+  --ter-text:#6A6F79;  /* texto <=14px que antes usaba --ter (AA) */
+  --line:#DBDBD6;      /* bordes y filetes */
+  --line-ink:#16181D;
+
+  --amber:#B4531F;     /* ÚNICO color. Solo hallazgos. Nunca CTAs/links/decoración */
+  --amber-bg:#F3E7DF;
+
+  --dk-text:#EDEDEA;--dk-sec:#A6AAB2;--dk-ter:#787D86;--dk-line:rgba(237,237,234,.16);
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1220px;margin:0 auto;padding:0 clamp(22px,4.5vw,56px)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ---------- tipografía ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:560;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,74px);line-height:1.03}   /* escala HOME (§1.2) */
+h1 em,h2 em,h3 em{font-style:italic;font-weight:480}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08}
+h3{font-size:22px;line-height:1.25}
+/* páginas internas: h1 más chico (§1.2 clamp 32->52) */
+.page-hero h1{font-size:clamp(32px,4vw,52px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--ter-text);display:flex;align-items:center;gap:14px}
+.eyebrow::after{content:"";height:1px;background:var(--line);flex:0 0 44px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.lead{font-size:clamp(16px,1.4vw,18px);color:var(--sec);max-width:56ch}
+p{max-width:65ch}
+
+/* ---------- botones ---------- */
+.btn{display:inline-block;font-family:var(--sans);font-size:14.5px;font-weight:500;text-decoration:none;padding:14px 28px;letter-spacing:.01em;cursor:pointer;border:0;transition:background .15s ease,color .15s ease}
+.btn-p{background:var(--ink);color:var(--bg)}
+.btn-p:hover{background:#000}
+.btn-s{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn-s:hover{background:var(--ink);color:var(--bg)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+
+/* ---------- ritmo de sección ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{margin-bottom:clamp(32px,4.5vw,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap}
+.sec-head .eyebrow{margin-bottom:16px}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ---------- topbar + nav (§1.3) ---------- */
+.topbar{border-bottom:1px solid var(--line)}
+.topbar .in{display:flex;justify-content:space-between;padding:9px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ter-text)}
+.lang{display:inline-flex;gap:7px}
+.lang a{text-decoration:none}
+.lang a[aria-current="true"]{color:var(--ink);font-weight:500}
+.lang .sep{color:var(--line)}
+nav.top{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:24px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.sello{width:30px;height:30px;border:1.3px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:15px;font-weight:600;position:relative;flex:none}
+.sello::after{content:"";position:absolute;inset:2.5px;border:.6px solid currentColor;border-radius:50%;opacity:.45}
+.word{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.002em}
+.word .b{color:var(--ter)}
+nav.top .links{display:flex;gap:30px;font-size:14.5px;align-items:center}
+nav.top .links a{text-decoration:none;font-weight:500;padding-bottom:3px;border-bottom:1px solid transparent}
+nav.top .links a:hover,nav.top .links a[aria-current="page"]{border-bottom-color:var(--ink)}
+.nav-toggle{display:none;background:none;border:0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+@media (max-width:960px){
+  nav.top .links{display:none}
+  .nav-toggle{display:inline-block}
+}
+/* menú móvil: overlay carbón a pantalla completa (§7.1) */
+.mobile-nav{position:fixed;inset:0;background:var(--carbon);color:var(--dk-text);z-index:50;display:none;flex-direction:column;padding:24px clamp(22px,6vw,40px)}
+.mobile-nav.open{display:flex}
+.mobile-nav .mn-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
+.mobile-nav a{color:var(--dk-text);text-decoration:none}
+.mobile-nav .mn-links{display:flex;flex-direction:column;gap:4px}
+.mobile-nav .mn-links a{font-family:var(--serif);font-size:30px;padding:14px 0;border-bottom:1px solid var(--dk-line)}
+.mobile-nav .mn-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dk-ter)}
+
+/* ---------- hero home ---------- */
+.hero{padding:clamp(64px,8vw,110px) 0 clamp(56px,7vw,92px)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(36px,5vw,84px);align-items:center}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+.hero .eyebrow{margin-bottom:26px}
+.hero h1{margin-bottom:26px;max-width:15ch}
+.hero .sub{font-size:clamp(16.5px,1.5vw,19px);color:var(--sec);max-width:52ch;margin:0 0 38px}
+.hero-right{position:relative}
+
+/* ---------- guilloché (§1.4) ---------- */
+.guill{position:absolute;inset:-70px -90px auto auto;width:520px;pointer-events:none;z-index:0}
+.guill-d{position:absolute;pointer-events:none}
+
+/* ---------- documento de muestra (hero) ---------- */
+.doc{position:relative;z-index:1;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(17,19,24,.22);max-width:440px;margin-left:auto}
+.doc-head{display:flex;align-items:center;gap:11px;padding:20px 26px;border-bottom:1px solid var(--line)}
+.doc-head .sello{width:24px;height:24px;font-size:12px}
+.doc-head .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+.doc-head .t b{font-weight:500;color:var(--ter)}
+.doc-meta{padding:16px 26px;border-bottom:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--sec);letter-spacing:.03em}
+.doc-idx{display:flex;align-items:center;gap:26px;padding:26px}
+.ring{width:104px;height:104px;flex:none}
+.ring .track{stroke:var(--surface)}
+.ring .arc{stroke:var(--amber);stroke-linecap:butt;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.7,.3,1)}
+.ring text{font-family:var(--mono);font-weight:500;fill:var(--ink)}
+.doc-idx .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ter);display:block;margin-bottom:7px}
+.doc-idx .desc{font-size:13.5px;color:var(--sec);margin:0;max-width:24ch}
+.doc-rows{border-top:1px solid var(--line)}
+.doc-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 26px;border-bottom:1px solid var(--line);font-size:13px}
+.doc-row:last-child{border-bottom:0}
+.doc-row .f{color:var(--sec)}
+.doc-row .m{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc-row .m.hit{color:var(--amber);font-weight:500}
+.doc-foot{padding:13px 26px;background:var(--surface);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ter-text)}
+
+/* ---------- stats band ---------- */
+.stats-band{border-top:2px solid var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.stat{padding:34px 34px 34px 0}
+.stat+.stat{border-left:1px solid var(--line);padding-left:34px}
+.stat .val{font-size:clamp(34px,3.6vw,50px);font-weight:500;line-height:1;display:block;margin-bottom:12px}
+.stat .cap{font-size:13.5px;color:var(--sec);max-width:24ch;display:block}
+.stats-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ter-text);padding:14px 0 0}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(odd){padding-left:0;border-left:0}}
+@media (max-width:600px){.stats{grid-template-columns:1fr}.stat{padding-left:0;border-left:0;border-top:1px solid var(--line)}.stat:first-child{border-top:0}}
+
+/* ---------- grid de servicios (tarjetas) ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:0;border:1px solid var(--line);background:var(--line)}
+.svc{background:var(--paper);padding:34px 30px;display:flex;flex-direction:column;gap:14px;min-height:320px;transition:background .15s ease;text-decoration:none;color:inherit}
+.svc:hover{background:#fff}
+.svc .ix{font-family:var(--mono);font-size:11px;color:var(--ter);letter-spacing:.16em}
+.svc h3{font-size:23px}
+.svc .for{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ter)}
+.svc p{margin:0;font-size:14.5px;color:var(--sec);flex:1}
+.svc .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);padding-top:16px}
+.svc .go{font-size:13.5px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);align-self:flex-start;padding-bottom:2px}
+
+/* ---------- secciones oscuras (metodología, CTA) ---------- */
+.dark{background:var(--carbon);color:var(--dk-text);position:relative;overflow:hidden}
+.dark .eyebrow{color:var(--dk-ter)}
+.dark .eyebrow::after{background:var(--dk-line)}
+.dark h2,.dark h3{color:#FFF}
+.dark .lead{color:var(--dk-sec)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(28px,4vw,60px);margin-top:clamp(40px,5vw,72px);position:relative;z-index:1}
+.step{border-top:1px solid var(--dk-line);padding-top:24px}
+.step .n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dk-ter)}
+.step h3{color:#FFF;margin:16px 0 12px;font-size:21px}
+.step p{margin:0;font-size:14.5px;color:var(--dk-sec)}
+.color-note{margin-top:clamp(40px,5vw,64px);font-family:var(--mono);font-size:12.5px;color:var(--dk-sec);border-left:2px solid var(--amber);padding:2px 0 2px 16px;max-width:46ch;position:relative;z-index:1}
+
+/* ---------- doc-frame (extracto de reporte / tablas de hallazgos) ---------- */
+.deliver{background:var(--surface)}
+.frame{background:var(--paper);border:1px solid var(--line)}
+.frame-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 30px;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+.frame-head .t{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.frame-head .f{font-family:var(--mono);font-size:11px;color:var(--ter);letter-spacing:.06em}
+.frame-body{padding:24px 30px}
+.tablebox{overflow-x:auto;padding:6px 30px 10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:640px}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--ter);padding:16px 18px 12px 0;border-bottom:1px solid var(--line)}
+td{padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:4px 10px;white-space:nowrap;display:inline-block}
+.sev-c{background:var(--amber);color:#F7F7F5}
+.sev-r{background:var(--amber-bg);color:var(--amber)}
+.sev-n{background:var(--surface);color:var(--sec)}
+.amt{color:var(--amber);font-weight:500}
+.frame-foot{padding:14px 30px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ter-text);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* lista de contenido dentro de doc-frame (Qué recibe) */
+.frame-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.frame-list li{padding:15px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--sec);display:flex;gap:14px}
+.frame-list li:last-child{border-bottom:0}
+.frame-list li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--ink)}
+
+/* ---------- audiencias (2 paneles) ---------- */
+.aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(22px,3vw,40px)}
+.aud{border-top:2px solid var(--ink);padding:30px 0 0}
+.aud .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ter)}
+.aud h3{font-size:clamp(23px,2.4vw,30px);margin:16px 0 14px;font-style:italic;font-weight:500}
+.aud p{font-size:15px;color:var(--sec);margin:0 0 18px;max-width:52ch}
+.aud a{font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+/* ---------- pasos numerados (Cómo trabajamos) ---------- */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(22px,3vw,36px);counter-reset:flow}
+.flow .f{border-top:1px solid var(--line);padding-top:20px}
+.flow .f .n{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ter)}
+.flow .f h3{font-size:18px;margin:12px 0 8px}
+.flow .f p{font-size:14px;color:var(--sec);margin:0}
+
+/* ---------- tarjetas de escenario / momento del deal ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;border:1px solid var(--line);background:var(--line)}
+.card{background:var(--paper);padding:30px;display:flex;flex-direction:column;gap:12px}
+.card .q{font-family:var(--serif);font-size:20px;font-style:italic;font-weight:500}
+.card p{font-size:14px;color:var(--sec);margin:0;flex:1}
+.card .to{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ter);border-top:1px solid var(--line);padding-top:14px}
+.card .to a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+/* ---------- lista k/v (creds, compromisos de seguridad) ---------- */
+.creds{border-top:2px solid var(--ink)}
+.cred{padding:20px 0;display:flex;gap:20px;align-items:baseline;border-bottom:1px solid var(--line)}
+.cred:last-child{border-bottom:0}
+.cred .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ter);min-width:150px;flex:none}
+.cred .v{font-size:14.5px;color:var(--sec)}
+@media (max-width:560px){.cred{flex-direction:column;gap:8px}}
+
+/* ---------- argumentos (por qué): bloques cortos ---------- */
+.args{display:grid;gap:clamp(24px,3vw,40px)}
+.arg{border-top:1px solid var(--line);padding-top:22px}
+.arg h3{font-size:22px;font-style:italic;font-weight:500;margin-bottom:10px}
+.arg p{color:var(--sec);font-size:15px;margin:0}
+
+/* ---------- dos columnas genérico (who / metodología prometemos) ---------- */
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,90px);align-items:start}
+@media (max-width:880px){.two{grid-template-columns:1fr}}
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.promise>div{padding:24px 26px}
+.promise .yes{border-right:1px solid var(--line)}
+.promise h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ter);margin:0 0 16px;font-weight:500}
+.promise ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.promise li{font-size:14px;color:var(--sec);line-height:1.5}
+@media (max-width:640px){.promise{grid-template-columns:1fr}.promise .yes{border-right:0;border-bottom:1px solid var(--line)}}
+
+/* ---------- journal ---------- */
+.arts{border-top:2px solid var(--ink)}
+.art{display:grid;grid-template-columns:120px 1fr auto;gap:26px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s ease}
+.art:hover{background:var(--surface)}
+.art .d{font-family:var(--mono);font-size:11.5px;color:var(--ter);font-variant-numeric:tabular-nums}
+.art h3{font-size:clamp(18px,1.8vw,23px);font-weight:520}
+.art .cat{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ter);white-space:nowrap}
+@media (max-width:720px){.art{grid-template-columns:1fr;gap:8px}}
+
+/* ---------- FAQ (details/summary) ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-family:var(--serif);font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);color:var(--ter);font-size:20px}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 22px;color:var(--sec);font-size:14.5px;max-width:64ch}
+
+/* ---------- precios (selector por rol) ---------- */
+.price-tabs{display:flex;gap:0;border:1px solid var(--ink);width:max-content;max-width:100%;margin-bottom:36px}
+.price-tabs button{background:transparent;border:0;padding:12px 22px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--sec)}
+.price-tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.price-panel[hidden]{display:none}
+.price-row{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.price-row h3{font-size:20px}
+.price-row .p{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;text-align:right}
+.price-row .p small{display:block;color:var(--ter-text);font-size:12px}
+
+/* ---------- formulario ---------- */
+.form{display:grid;gap:16px;max-width:520px}
+.form label{display:grid;gap:6px;font-size:13px;color:var(--sec)}
+.form input,.form select,.form textarea{font-family:var(--sans);font-size:15px;padding:12px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.form textarea{min-height:120px;resize:vertical}
+.form .ok,.form .err{display:none;font-size:14px;padding:12px 14px}
+.form .ok{background:var(--surface)}
+.form .err{color:var(--amber)}
+
+/* ---------- cross-links (siguiente lectura) ---------- */
+.next{border-top:1px solid var(--line);padding-top:28px;margin-top:clamp(40px,6vw,72px)}
+.next .eyebrow{margin-bottom:20px}
+.next-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.next-card{border:1px solid var(--line);background:var(--paper);padding:22px;text-decoration:none;color:inherit;transition:background .15s ease}
+.next-card:hover{background:#fff}
+.next-card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ter);display:block;margin-bottom:8px}
+.next-card .t{font-family:var(--serif);font-size:18px}
+
+/* ---------- CTA final + footer ---------- */
+.cta-final{background:var(--carbon);color:var(--dk-sec)}
+.cta-final h2{color:#FFF;max-width:20ch;margin:20px 0 18px}
+.cta-final p{max-width:54ch;margin:0 0 36px;position:relative;z-index:1}
+.cta-final .btn-p{background:#F7F7F5;color:var(--carbon)}
+.cta-final .btn-p:hover{background:#FFF}
+.cta-final .btn-s{border-color:#F7F7F5;color:#F7F7F5}
+.cta-final .btn-s:hover{background:#F7F7F5;color:var(--carbon)}
+footer{background:var(--carbon);color:var(--dk-ter);border-top:1px solid var(--dk-line);padding:60px 0 46px;overflow:hidden}
+.foot-word{font-family:var(--serif);font-weight:600;font-size:clamp(72px,13vw,170px);line-height:.9;color:rgba(237,237,234,.06);letter-spacing:-.01em;user-select:none;margin:0 0 44px;white-space:nowrap}
+footer .cols{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#F7F7F5}
+footer .word .b{color:var(--dk-ter)}
+footer .links{display:flex;gap:28px;font-size:13.5px;flex-wrap:wrap}
+footer .links a{text-decoration:none}
+footer .links a:hover{color:#F7F7F5}
+footer .legal{margin-top:38px;font-size:12px;border-top:1px solid var(--dk-line);padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* ---------- 404 ---------- */
+.err-page{min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
+
+/* ========== assets/v2.css (íntegro) ========== */
+/* ============================================================
+   Rendicta · V2 (rediseño Motionsites mix, 2026-07-09)
+   Capas sobre rendicta.css. Solo la home lo carga mientras se valida.
+   F1 nav cápsula + motion · F2 hero radar · F3 stats · F4 servicios A/B
+   Referencias: website/website-ideas/mix-diseno-rendicta.md
+   ============================================================ */
+
+/* ---------- F1 · header fijo con nav cápsula (launchex) ---------- */
+.v2-top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:flex-start;justify-content:space-between;padding:0 clamp(16px,2.6vw,30px);pointer-events:none}
+.v2-top>*{pointer-events:auto}
+.v2-top .hchip{background:rgba(252,252,251,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px;box-shadow:0 14px 34px -22px rgba(17,19,24,.28)}
+.v2-top .logo.hchip{margin-top:14px;padding:7px 18px 7px 9px}
+.v2-right{display:flex;gap:10px;align-items:center;margin-top:14px}
+.v2-top .lang.hchip{padding:10px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;gap:7px;color:var(--ter-text)}
+.v2-top .lang.hchip a{text-decoration:none}
+.v2-top .btn{border-radius:999px;padding:12px 24px;font-size:13.5px;box-shadow:0 14px 34px -22px rgba(17,19,24,.4)}
+.v2-top .nav-toggle.hchip{padding:11px 18px}
+
+.pillnav{position:absolute;left:50%;transform:translateX(-50%);top:0;display:flex;gap:clamp(18px,2.2vw,30px);background:rgba(252,252,251,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:17px 32px 18px;box-shadow:0 18px 44px -26px rgba(17,19,24,.3)}
+.pillnav a{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--ink);opacity:.72;padding-bottom:2px;border-bottom:1px solid transparent;white-space:nowrap;transition:opacity .15s ease}
+.pillnav a:hover{opacity:1;border-bottom-color:var(--ink)}
+/* alitas: esquinas invertidas que funden la cápsula con el borde superior */
+.pillnav::before,.pillnav::after{content:"";position:absolute;top:0;width:18px;height:18px}
+.pillnav::before{left:-18px;background:radial-gradient(circle 18px at 0 100%,transparent 17.5px,rgba(252,252,251,.92) 18px)}
+.pillnav::after{right:-18px;background:radial-gradient(circle 18px at 100% 100%,transparent 17.5px,rgba(252,252,251,.92) 18px)}
+
+@media (max-width:1120px){.pillnav{gap:16px;padding:15px 22px 16px}.pillnav a{letter-spacing:.1em}}
+@media (max-width:960px){.pillnav{display:none}}
+@media (max-width:560px){.v2-top .lang.hchip{display:none}.v2-top .btn{display:none}}
+
+/* ---------- F1 · motion base ---------- */
+@keyframes fade-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.rise{animation:fade-rise .8s cubic-bezier(.2,.7,.3,1) both}
+.rise.r1{animation-delay:.05s}
+.rise.r2{animation-delay:.16s}
+.rise.r3{animation-delay:.3s}
+.rise.r4{animation-delay:.42s}
+.rise.r5{animation-delay:.52s}
+.reveal{transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+
+/* ---------- F2 · hero: escala tipográfica + énfasis por color ---------- */
+.hero{padding-top:clamp(110px,13vw,168px)}
+.hero h1{font-size:clamp(40px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+.hero h1 em{color:#6A6F79}
+
+/* ---------- F2 · radar monocromo con hallazgos ámbar ---------- */
+.radar{position:absolute;width:580px;aspect-ratio:1/1;right:-110px;top:-80px;z-index:0;pointer-events:none}
+.radar-rings{position:absolute;inset:0;width:100%;height:100%}
+.radar-sweep{position:absolute;inset:3%;border-radius:50%;background:conic-gradient(from 0deg,rgba(22,24,29,.085),rgba(22,24,29,.03) 52deg,transparent 68deg);animation:sweep 14s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;left:var(--bx);top:var(--by)}
+.blip i{display:block;width:7px;height:7px;border-radius:50%;background:var(--amber);opacity:0;animation:blip 14s linear infinite;animation-delay:var(--bd)}
+@keyframes blip{
+  0%,3%{opacity:0;transform:scale(.5);box-shadow:0 0 0 0 rgba(180,83,31,.35)}
+  6%{opacity:1;transform:scale(1)}
+  12%{box-shadow:0 0 0 16px rgba(180,83,31,0)}
+  20%{opacity:.8}
+  32%,100%{opacity:0;box-shadow:0 0 0 16px rgba(180,83,31,0)}
+}
+.blip .bl{position:absolute;left:14px;top:-5px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--amber);white-space:nowrap;opacity:0;animation:bliplbl 14s linear infinite;animation-delay:var(--bd)}
+@keyframes bliplbl{0%,5%{opacity:0}9%{opacity:.9}24%{opacity:.55}30%,100%{opacity:0}}
+
+/* ---------- F2 · doc: sombra de producto + hover (Nexora) ---------- */
+.doc{box-shadow:0 25px 80px -22px rgba(17,19,24,.28),0 0 0 1px rgba(17,19,24,.03);transition:transform .35s ease,box-shadow .35s ease}
+.doc:hover{transform:translateY(-5px);box-shadow:0 34px 90px -22px rgba(17,19,24,.34),0 0 0 1px rgba(17,19,24,.03)}
+
+/* ---------- F3 · stats band estilo RIVR ---------- */
+.stat .val{font-size:clamp(42px,4.4vw,64px);font-weight:400;letter-spacing:-.015em;margin-bottom:14px}
+.stat .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ter-text);line-height:1.7;max-width:30ch}
+
+/* ---------- F4 · switch de variantes (solo evaluación) ---------- */
+[data-svc-view][hidden]{display:none !important}
+.svc-switch{display:flex;border:1px solid var(--ink)}
+.svc-switch button{background:transparent;border:0;padding:10px 18px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--sec)}
+.svc-switch button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+
+/* ---------- F4A · servicios acordeón horizontal (Yacht Club) ---------- */
+.svc-acc{display:flex;gap:1px;border:1px solid var(--line);background:var(--line);min-height:440px}
+.accp{position:relative;flex:1;min-width:0;background:var(--paper);padding:30px 28px;display:flex;flex-direction:column;text-decoration:none;color:inherit;overflow:hidden;transition:flex .55s cubic-bezier(.2,.7,.3,1),background .3s ease}
+.accp .ix{font-family:var(--mono);font-size:11px;color:var(--ter);letter-spacing:.16em}
+.accp h3{font-size:21px;margin-top:14px;min-height:2.6em}
+.accp::after{content:"+";position:absolute;left:28px;bottom:22px;font-family:var(--mono);font-size:18px;color:var(--ter);transition:opacity .25s ease}
+.accp:hover::after,.accp.open::after,.accp:focus-visible::after{opacity:0}
+.acc-full{opacity:0;transform:translateY(14px);transition:opacity .35s ease .12s,transform .35s ease .12s;margin-top:10px;display:flex;flex-direction:column;flex:1;width:340px;max-width:100%}
+.accp:hover,.accp.open,.accp:focus-visible{flex:2.6;background:#fff}
+.accp:hover .acc-full,.accp.open .acc-full,.accp:focus-visible .acc-full{opacity:1;transform:none}
+.accp .d{font-size:14.5px;color:var(--sec);margin:0 0 20px}
+.spec{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:1px solid var(--line);padding:12px 0;font-size:13.5px}
+.spec .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ter)}
+.accp .go{margin-top:auto;padding-top:20px;font-size:13.5px;font-weight:500;align-self:flex-start}
+.accp .go{border-bottom:1px solid var(--ink);padding-bottom:2px}
+@media (max-width:880px){
+  .svc-acc{flex-direction:column;min-height:0}
+  .accp{flex:none}
+  .accp h3{min-height:auto}
+  .accp::after{display:none}
+  .acc-full{opacity:1;transform:none;width:100%}
+}
+
+/* ---------- F4B · servicios bento asimétrico (RIVR) ---------- */
+.svc-bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line)}
+.svc-b{min-height:0}
+.b1{grid-row:1/3}
+.b1 h3{font-size:clamp(26px,2.4vw,34px)}
+.b2{grid-column:2/4}
+@media (max-width:880px){.svc-bento{grid-template-columns:1fr}.b1{grid-row:auto}.b2{grid-column:auto}}
+
+/* ---------- accesibilidad: reduced motion apaga todo ---------- */
+@media (prefers-reduced-motion:reduce){
+  .rise{animation:none}
+  .radar-sweep{animation:none;opacity:.5}
+  .blip i{animation:none;opacity:.55;box-shadow:none}
+  .blip .bl{animation:none;opacity:.6}
+  .accp{transition:none}
+  .acc-full{transition:none}
+  .doc{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SHELL V2 · nav cápsula fija estilo launchex (decisión Pablo 2026-07-09).
+     Logo-chip izquierda, cápsula de links centrada y FIJA desde el inicio,
+     CTA pill derecha. El topbar v1 desaparece: ES/EN vive junto al CTA
+     y CDMX · MMXXVI ya está en el footer.
+     ============================================================ -->
+<header class="v2-top">
+  <a class="logo hchip" href="index.html" aria-label="Rendicta · inicio"><span class="sello">R</span><span class="word">Rendi<span class="b">cta</span></span></a>
+  <nav class="pillnav" aria-label="Principal">
+    <a href="servicios.html">Servicios</a>
+    <a href="para-cfos.html">Quién nos contrata</a>
+    <a href="metodologia.html">Metodología</a>
+    <a href="analisis.html">Análisis</a>
+    <a href="precios.html">Precios</a>
+  </nav>
+  <div class="v2-right">
+    <span class="lang hchip num"><a href="index.html" data-lang="es" aria-current="true">ES</a><span class="sep">/</span><a href="en/index.html" data-lang="en">EN</a></span>
+    <a class="btn btn-p" href="contacto.html">Agendar 30 min</a>
+    <button class="nav-toggle hchip" aria-label="Abrir menú">Menú</button>
+  </div>
+</header>
+
+<div class="mobile-nav" aria-hidden="true">
+  <div class="mn-top">
+    <a class="logo" href="index.html"><span class="sello">R</span><span class="word" style="color:#EDEDEA">Rendi<span class="b">cta</span></span></a>
+    <button class="mn-close nav-toggle" aria-label="Cerrar menú">Cerrar</button>
+  </div>
+  <div class="mn-links">
+    <a href="servicios.html">Servicios</a>
+    <a href="para-cfos.html">Para CFOs</a>
+    <a href="para-compradores.html">Para compradores</a>
+    <a href="metodologia.html">Metodología</a>
+    <a href="analisis.html">Análisis</a>
+    <a href="precios.html">Precios</a>
+    <a href="contacto.html">Agendar 30 min</a>
+  </div>
+  <div class="mn-foot"><span>Rendicta</span><span>ES / EN</span></div>
+</div>
+
+<!-- ============ 1 · HERO (V2: radar + entrada escalonada) ============ -->
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow rise r1">Inteligencia fiscal forense · Diagnóstico · Due diligence</span>
+      <h1 class="rise r2">La verdad de una empresa está en sus CFDI. <em>Nosotros la convertimos en decisiones.</em></h1>
+      <p class="sub rise r3">Diagnósticos de exposición ante el SAT, red-flag scans pre-adquisición y calidad de ingresos, sobre la única fuente que no se puede maquillar: cada factura emitida y recibida.</p>
+      <div class="cta-row rise r4">
+        <a class="btn btn-p" href="contacto.html">Agendar 30 minutos</a>
+        <a class="btn btn-s" href="por-que-rendicta.html#muestra">Ver un reporte de muestra</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <!-- Radar monocromo: los anillos guilloché ganan un barrido que
+           "encuentra" hallazgos ámbar. El único color del sitio aparece
+           exactamente cuando el radar encuentra algo. -->
+      <div class="radar" aria-hidden="true">
+        <svg class="radar-rings" viewBox="0 0 500 500"><g fill="none" stroke="#16181D" stroke-opacity=".07"><circle cx="250" cy="250" r="60"/><circle cx="250" cy="250" r="95"/><circle cx="250" cy="250" r="130"/><circle cx="250" cy="250" r="165"/><circle cx="250" cy="250" r="200"/><circle cx="250" cy="250" r="235"/><line x1="250" y1="15" x2="250" y2="485" stroke-opacity=".045"/><line x1="15" y1="250" x2="485" y2="250" stroke-opacity=".045"/></g></svg>
+        <div class="radar-sweep"></div>
+        <span class="blip" style="--bx:63%;--by:28%;--bd:1.2s"><i></i><span class="bl">69-B</span></span>
+        <span class="blip" style="--bx:30%;--by:58%;--bd:9.6s"><i></i><span class="bl">NÓMINA</span></span>
+        <span class="blip" style="--bx:70%;--by:66%;--bd:5s"><i></i><span class="bl">29-A</span></span>
+      </div>
+      <div class="doc rise r5">
+        <div class="doc-head"><span class="sello">R</span><span class="t">Rendicta · <b>Diagnóstico Radar</b></span></div>
+        <div class="doc-meta"><span>FOLIO RDA-2026-041</span><span>48,312 CFDI</span><span>2023–2025</span></div>
+        <div class="doc-idx">
+          <svg class="ring" viewBox="0 0 104 104" role="img" aria-label="Índice de exposición 68 de 100">
+            <circle class="track" cx="52" cy="52" r="44" fill="none" stroke-width="7"/>
+            <circle class="arc" id="arc" data-value="68" cx="52" cy="52" r="44" fill="none" stroke-width="7" stroke-dasharray="276.5" stroke-dashoffset="276.5" transform="rotate(-90 52 52)"/>
+            <text x="52" y="50" text-anchor="middle" font-size="24" id="arcnum">0</text>
+            <text x="52" y="68" text-anchor="middle" font-size="10" fill="#8A8F99">/ 100</text>
+          </svg>
+          <div>
+            <span class="lbl">Índice de exposición</span>
+            <p class="desc">Exposición alta: 3 hallazgos concentran el 91% del riesgo.</p>
+          </div>
+        </div>
+        <div class="doc-rows">
+          <div class="doc-row"><span class="f">Proveedores en 69-B</span><span class="m num hit">$1,847,300</span></div>
+          <div class="doc-row"><span class="f">Nómina sin complemento</span><span class="m num hit">$412,850</span></div>
+          <div class="doc-row"><span class="f">Cancelaciones 29-A</span><span class="m num hit">$96,400</span></div>
+        </div>
+        <div class="doc-foot">Extracto · Datos ficticios de demostración</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 2 · STATS BAND (versión de LANZAMIENTO, §8.1) ============
+     Sin resultados inventados: solo métricas de capacidad y compromiso. -->
+<div class="wrap">
+  <div class="stats-band reveal">
+    <div class="stats">
+      <div class="stat"><span class="val num" data-count="100" data-suffix="%">0%</span><span class="cap">de la base de facturación analizada, no una muestra</span></div>
+      <div class="stat"><span class="val num" data-count="12">0</span><span class="cap">criterios del Plan Maestro SAT cubiertos por el motor</span></div>
+      <div class="stat"><span class="val num" data-count="5">0</span><span class="cap">días hábiles para entregar un Diagnóstico Radar</span></div>
+      <div class="stat"><span class="val num" data-count="48">0</span><span class="cap">horas para alertar un cambio en la lista 69-B</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3 · SERVICIOS (V2: dos variantes en evaluación) ============
+     Variante A "acordeón": paneles horizontales expandibles (Yacht Club / Luxury RE).
+     Variante B "bento": grid asimétrico (RIVR DeFi).
+     El switch de la esquina es SOLO para decidir; al elegir una, la otra se borra. -->
+<section id="svc" class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow">Servicios</span><h2>Un motor, cuatro entregables</h2></div>
+    <div class="svc-switch" role="tablist" aria-label="Variante de diseño en evaluación">
+      <button data-view="acc" aria-selected="true">A · Acordeón</button><button data-view="bento" aria-selected="false">B · Bento</button>
+    </div>
+  </div>
+
+  <!-- Variante A · acordeón horizontal -->
+  <div class="svc-acc reveal" data-svc-view="acc">
+    <a class="accp" href="servicios/diagnostico-radar.html">
+      <span class="ix num">01</span><h3>Diagnóstico Radar</h3>
+      <div class="acc-full">
+        <p class="d">Su expediente como lo verá el SAT, antes de que llegue la carta invitación.</p>
+        <div class="spec"><span class="k">Para</span><span class="v">CFOs</span></div>
+        <div class="spec"><span class="k">Desde</span><span class="v num">USD $500</span></div>
+        <div class="spec"><span class="k">Entrega</span><span class="v">5 días hábiles</span></div>
+        <span class="go">Conocer el Radar</span>
+      </div>
+    </a>
+    <a class="accp" href="servicios/red-flag-scan.html">
+      <span class="ix num">02</span><h3>Red-Flag Scan</h3>
+      <div class="acc-full">
+        <p class="d">El target, verificado sobre sus CFDI antes de firmar el LOI.</p>
+        <div class="spec"><span class="k">Para</span><span class="v">Compradores</span></div>
+        <div class="spec"><span class="k">Desde</span><span class="v num">USD $3,500</span></div>
+        <div class="spec"><span class="k">Entrega</span><span class="v">2 semanas</span></div>
+        <span class="go">Conocer el Scan</span>
+      </div>
+    </a>
+    <a class="accp" href="servicios/calidad-de-ingresos.html">
+      <span class="ix num">03</span><h3>Calidad de ingresos</h3>
+      <div class="acc-full">
+        <p class="d">EBITDA defendible sobre evidencia CFDI, no sobre el Excel del vendedor.</p>
+        <div class="spec"><span class="k">Para</span><span class="v">Compradores</span></div>
+        <div class="spec"><span class="k">Rango</span><span class="v num">USD $8–15 mil</span></div>
+        <div class="spec"><span class="k">Entrega</span><span class="v">3–4 semanas</span></div>
+        <span class="go">Conocer el QoE</span>
+      </div>
+    </a>
+    <a class="accp" href="servicios/conciliacion-continua.html">
+      <span class="ix num">04</span><h3>Conciliación continua</h3>
+      <div class="acc-full">
+        <p class="d">Vigilancia mensual de su base de facturación, con alertas de 69-B en 48 horas.</p>
+        <div class="spec"><span class="k">Para</span><span class="v">CFOs</span></div>
+        <div class="spec"><span class="k">Desde</span><span class="v num">USD $800/mes</span></div>
+        <div class="spec"><span class="k">Entrega</span><span class="v">Continuo</span></div>
+        <span class="go">Conocer el retainer</span>
+      </div>
+    </a>
+  </div>
+
+  <!-- Variante B · bento asimétrico -->
+  <div class="svc-bento reveal" data-svc-view="bento" hidden>
+    <a class="svc svc-b b1" href="servicios/diagnostico-radar.html"><span class="ix">01</span><h3>Diagnóstico Radar</h3><span class="for">Para CFOs</span><p>Su expediente como lo verá el SAT, antes de que llegue la carta invitación. Toda la base de facturación, no una muestra, contra los 12 criterios del Plan Maestro.</p><div class="meta"><span>desde USD $500</span><span>5 días</span></div><span class="go">Conocer el Radar</span></a>
+    <a class="svc svc-b b2" href="servicios/red-flag-scan.html"><span class="ix">02</span><h3>Red-Flag Scan</h3><span class="for">Para compradores</span><p>El target, verificado antes del LOI.</p><div class="meta"><span>desde USD $3,500</span><span>2 semanas</span></div><span class="go">Conocer el Scan</span></a>
+    <a class="svc svc-b b3" href="servicios/calidad-de-ingresos.html"><span class="ix">03</span><h3>Calidad de ingresos</h3><span class="for">Para compradores</span><p>EBITDA defendible sobre evidencia CFDI.</p><div class="meta"><span>USD $8–15 mil</span><span>3–4 sem</span></div><span class="go">Conocer el QoE</span></a>
+    <a class="svc svc-b b4" href="servicios/conciliacion-continua.html"><span class="ix">04</span><h3>Conciliación continua</h3><span class="for">Para CFOs</span><p>Vigilancia mensual de su facturación.</p><div class="meta"><span>desde USD $800/mes</span><span>continuo</span></div><span class="go">Conocer el retainer</span></a>
+  </div>
+
+  <p style="margin-top:24px"><a class="go" href="servicios.html" style="font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px">Ver todos los servicios</a></p>
+</section>
+
+<!-- ============ 4 · METODOLOGÍA (teaser, carbón) ============ -->
+<section id="met" class="dark">
+  <svg class="guill-d" style="right:-140px;top:-120px;width:640px;opacity:.5" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#EDEDEA" stroke-opacity=".05"><circle cx="250" cy="250" r="60"/><circle cx="250" cy="250" r="95"/><circle cx="250" cy="250" r="130"/><circle cx="250" cy="250" r="165"/><circle cx="250" cy="250" r="200"/><circle cx="250" cy="250" r="235"/><circle cx="290" cy="250" r="60"/><circle cx="290" cy="250" r="95"/><circle cx="290" cy="250" r="130"/><circle cx="290" cy="250" r="165"/><circle cx="290" cy="250" r="200"/><circle cx="290" cy="250" r="235"/></g></svg>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Metodología</span>
+      <h2 style="margin-top:18px">Detectar. Cuantificar. <em>Defender.</em></h2>
+      <p class="lead" style="margin-top:18px">El mismo rigor con el que la autoridad selecciona a quién revisar, aplicado a favor de la empresa. Toda la base de facturación, no una muestra.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">01 · Detectar</span><h3>Toda la base, no una muestra</h3></div>
+      <div class="step reveal"><span class="n">02 · Cuantificar</span><h3>Riesgo en pesos, no en adjetivos</h3></div>
+      <div class="step reveal"><span class="n">03 · Defender</span><h3>Un dictamen accionable</h3></div>
+    </div>
+    <p class="color-note reveal">En este sitio el color aparece una sola vez: cuando encontramos algo.</p>
+    <p style="margin-top:36px"><a class="btn btn-s" href="metodologia.html">Conocer la metodología</a></p>
+  </div>
+</section>
+
+<!-- ============ 5 · QUIÉN NOS CONTRATA (2 paneles) ============ -->
+<section id="aud" class="wrap">
+  <div class="sec-head reveal"><div><span class="eyebrow">Quién nos contrata</span><h2>Dos preguntas, un mismo motor</h2></div></div>
+  <div class="aud-grid">
+    <div class="aud reveal"><span class="tag">Para CFOs</span><h3>¿Qué encontraría el SAT si lo auditara mañana?</h3><p>El Plan Maestro 2026 selecciona contribuyentes con modelos de riesgo. Vea su expediente como lo verá la autoridad, antes de que llegue la carta invitación.</p><a href="para-cfos.html">Para CFOs</a></div>
+    <div class="aud reveal"><span class="tag">Para compradores</span><h3>¿Está por firmar un LOI?</h3><p>El EBITDA que le enseñaron vive en un Excel. Los CFDI no se pueden maquillar. Verifique el piso de ingresos antes del cierre.</p><a href="para-compradores.html">Para compradores</a></div>
+  </div>
+</section>
+
+<!-- ============ 6 · ANÁLISIS (journal, 3 filas) ============
+     CONDICIONAL (§8.2): esta sección solo existe si /analisis lanza con
+     3 artículos reales. Si no, se omite y la home pasa de 7 a 6 secciones.
+     Títulos = wireframe; jamás llegan a producción sin artículo real. -->
+<section id="jr" class="wrap" style="padding-top:0">
+  <div class="sec-head reveal"><div><span class="eyebrow">Análisis</span><h2>Lo que estamos viendo en los datos</h2></div><a class="go" href="analisis.html" style="font-weight:500;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px">Todo el análisis</a></div>
+  <div class="arts reveal">
+    <a class="art" href="analisis.html"><span class="d num">JUN 2026</span><h3>Lo que el algoritmo del SAT ve en su nómina antes que su contador</h3><span class="cat">Nómina · IMSS</span></a>
+    <a class="art" href="analisis.html"><span class="d num">JUN 2026</span><h3>Anatomía de una lista que puede congelar su facturación en 30 días</h3><span class="cat">Art. 69-B</span></a>
+    <a class="art" href="analisis.html"><span class="d num">MAY 2026</span><h3>El piso de ingresos: la única cifra que un vendedor no puede inflar</h3><span class="cat">M&amp;A</span></a>
+  </div>
+</section>
+
+<!-- ============ 7 · CTA FINAL (carbón) ============ -->
+<section class="cta-final dark">
+  <svg class="guill-d" style="left:-160px;bottom:-200px;width:560px;opacity:.4" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke="#EDEDEA" stroke-opacity=".05"><circle cx="250" cy="250" r="60"/><circle cx="250" cy="250" r="95"/><circle cx="250" cy="250" r="130"/><circle cx="250" cy="250" r="165"/><circle cx="250" cy="250" r="200"/><circle cx="250" cy="250" r="235"/></g></svg>
+  <div class="wrap reveal">
+    <span class="eyebrow">Reporte de muestra</span>
+    <h2>Vea lo que compra <em>antes de pagar.</em></h2>
+    <p>Solicite un Diagnóstico Radar completo con datos ficticios, tal como lo recibiría: hallazgos, montos, artículos y plan de corrección.</p>
+    <div class="cta-row"><a class="btn btn-p" href="por-que-rendicta.html#muestra">Solicitar reporte de muestra</a><a class="btn btn-s" href="contacto.html">Agendar 30 minutos</a></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <p class="foot-word" aria-hidden="true">Rendicta</p>
+    <div class="cols">
+      <a class="logo" href="index.html"><span class="sello">R</span><span class="word" style="color:#F7F7F5">Rendi<span class="b">cta</span></span></a>
+      <div class="links"><a href="servicios.html">Servicios</a><a href="metodologia.html">Metodología</a><a href="seguridad.html">Seguridad</a><a href="por-que-rendicta.html">Por qué Rendicta</a><a href="analisis.html">Análisis</a><a href="precios.html">Precios</a><a href="contacto.html">Contacto</a></div>
+    </div>
+    <div class="legal"><span>© 2026 Rendicta. Ciudad de México.</span><span><a href="aviso-de-privacidad.html" style="text-decoration:none">Aviso de privacidad</a> · <a href="terminos.html" style="text-decoration:none">Términos</a></span></div>
+  </div>
+</footer>
+
+<script>
+/* ========== assets/app.js (íntegro) ========== */
+/* ============================================================
+   Rendicta · JS compartido (vanilla, sin dependencias)
+   Reglas: §7.2 (cero librerías pesadas), §7.3 (prefers-reduced-motion
+   detiene TODO: reveals, contadores y medidor).
+   ============================================================ */
+(function () {
+  'use strict';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- reveal on scroll ---------- */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reveals.length) {
+    if (reduced) {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: .12 });
+      reveals.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  /* ---------- contadores animados ----------
+     El valor final SIEMPRE es el texto real (accesibilidad §7.3):
+     con reduced-motion se pinta directo; si no, se anima hasta él. */
+  function animate(el) {
+    var target = parseFloat(el.dataset.count),
+        pre = el.dataset.prefix || '',
+        suf = el.dataset.suffix || '',
+        dec = (String(el.dataset.count).split('.')[1] || '').length;
+    function fmt(v) {
+      return pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+    }
+    if (reduced) { el.textContent = fmt(target); return; }
+    var t0 = performance.now(), dur = 1400;
+    (function tick(t) {
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * e);
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { animate(el); o.unobserve(el); } });
+    }, { threshold: .4 });
+    o.observe(el);
+  });
+
+  /* ---------- medidor de índice de exposición (arco) ---------- */
+  var arc = document.getElementById('arc'), arcnum = document.getElementById('arcnum');
+  if (arc && arcnum) {
+    var C = parseFloat(arc.getAttribute('stroke-dasharray')) || 276.5;
+    var VAL = parseFloat(arc.dataset.value || '68');
+    var ao = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (reduced) { arc.style.strokeDashoffset = C * (1 - VAL / 100); arcnum.textContent = VAL; }
+        else {
+          requestAnimationFrame(function () { arc.style.strokeDashoffset = C * (1 - VAL / 100); });
+          var t0 = performance.now();
+          (function tick(t) {
+            var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+            arcnum.textContent = Math.round(VAL * e);
+            if (p < 1) requestAnimationFrame(tick);
+          })(t0);
+        }
+        ao.unobserve(en.target);
+      });
+    }, { threshold: .4 });
+    ao.observe(arc);
+  }
+
+  /* ---------- menú móvil (overlay carbón) ---------- */
+  var toggle = document.querySelector('.nav-toggle'),
+      mnav = document.querySelector('.mobile-nav'),
+      mclose = document.querySelector('.mobile-nav .mn-close');
+  function closeNav() { if (mnav) { mnav.classList.remove('open'); document.body.style.overflow = ''; } }
+  if (toggle && mnav) {
+    toggle.addEventListener('click', function () {
+      mnav.classList.add('open'); document.body.style.overflow = 'hidden';
+    });
+  }
+  if (mclose) mclose.addEventListener('click', closeNav);
+  if (mnav) mnav.addEventListener('click', function (e) { if (e.target.tagName === 'A') closeNav(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(); });
+
+  /* ---------- selector de idioma ----------
+     Recuerda preferencia en localStorage. NUNCA auto-redirige por
+     IP o locale del navegador (§6.2): un CFO mexicano con el sistema
+     en inglés no aterriza en /en sin pedirlo. Los <a> del selector
+     ya apuntan al equivalente exacto de la página (hardcodeado por
+     página); aquí solo persistimos la elección al hacer clic. */
+  document.querySelectorAll('.lang a[data-lang]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      try { localStorage.setItem('rendicta_lang', a.dataset.lang); } catch (e) {}
+    });
+  });
+
+  /* ---------- precios: selector por rol de comprador ---------- */
+  var ptabs = document.querySelectorAll('.price-tabs button');
+  if (ptabs.length) {
+    ptabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ptabs.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+        btn.setAttribute('aria-selected', 'true');
+        document.querySelectorAll('.price-panel').forEach(function (p) {
+          p.hidden = (p.dataset.panel !== btn.dataset.tab);
+        });
+      });
+    });
+  }
+})();
+</script>
+<script>
+/* ========== assets/v2.js (íntegro) ========== */
+/* ============================================================
+   Rendicta · V2 JS (vanilla, complementa app.js)
+   1) Switch de variantes de servicios (solo mientras se decide A vs B)
+   2) Acordeón en touch: primer tap expande, segundo tap navega
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- switch A/B servicios ---------- */
+  var KEY = 'rendicta_svc_view';
+  var btns = document.querySelectorAll('.svc-switch button');
+  var views = document.querySelectorAll('[data-svc-view]');
+  function setView(v) {
+    btns.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.view === v)); });
+    views.forEach(function (el) { el.hidden = (el.dataset.svcView !== v); });
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+  }
+  if (btns.length) {
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { setView(b.dataset.view); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === 'bento' || saved === 'acc') setView(saved);
+  }
+
+  /* ---------- acordeón: soporte touch/teclado ---------- */
+  var panels = document.querySelectorAll('.accp');
+  var coarse = matchMedia('(hover: none)').matches;
+  if (panels.length && coarse) {
+    panels.forEach(function (p) {
+      p.addEventListener('click', function (e) {
+        if (!p.classList.contains('open')) {
+          e.preventDefault();
+          panels.forEach(function (o) { o.classList.remove('open'); });
+          p.classList.add('open');
+        }
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
